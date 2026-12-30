@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="si"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08130f"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
+<title>A/L Tracker D</title>
+<style>
+:root{--a:#2ee58a;--bg:#07140e;--c:#10241a;--t:#eefaf3;--m:#93ab9f}
+body.maths{--a:#4ea8ff;--bg:#07101f;--c:#101d35;--t:#eef4ff;--m:#93a4c2}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 system-ui,"Noto Sans Sinhala",sans-serif;color:var(--t);background:var(--bg);min-height:100vh}
+#bg{position:fixed;inset:0;width:100%;height:100%;color:var(--a);opacity:.07;pointer-events:none}
+main{position:relative;max-width:980px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 14px 120px}
+h1{font-size:1.5rem;margin-bottom:12px}h2{font-size:1.05rem;margin-bottom:8px}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-bottom:12px}
+.card{background:var(--c);border:1px solid #ffffff14;border-radius:18px;padding:16px;box-shadow:0 8px 24px #0006;min-width:0}
+input,select,button{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid #ffffff22;background:var(--bg);color:var(--t);margin-top:8px;min-height:48px}
+button{background:var(--a);color:#04110a;font-weight:700;border:0}
+.sec{background:transparent;color:var(--a);border:1px solid var(--a)}
+.big{font-size:2.4rem;font-weight:800;color:var(--a)}small{color:var(--m)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #ffffff14;padding:8px 0}
+.row button{width:48px;margin:0}
+.scroll{overflow-x:auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);padding:4px 4px calc(4px + env(safe-area-inset-bottom));border-top:1px solid #ffffff1a}
+nav button{background:none;color:var(--m);font-size:.68rem;padding:4px 2px;margin:0;line-height:1.3;min-width:0}
+nav button.on{color:var(--a)}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;display:block;margin:auto}
+footer{text-align:center;color:var(--m);margin-top:20px;font-size:.85rem}
+
+body{background:radial-gradient(90% 50% at 100% 0,color-mix(in srgb,var(--a) 22%,transparent),transparent),var(--bg);background-attachment:fixed}
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 92%,#fff),var(--c) 45%);border-radius:24px;padding:18px;box-shadow:0 14px 34px #0007,inset 0 1px 0 #ffffff14}
+input,select{background:#0005;border-radius:14px}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--a);outline-offset:1px}
+button{background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 65%,#0bd));border-radius:14px;transition:transform .1s}
+button:active{transform:scale(.96)}.sec{background:#ffffff08}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.top img{width:44px;height:44px;border-radius:14px}.top h1{margin:0;line-height:1.2}
+.hero{display:flex;gap:18px;align-items:center;margin-bottom:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 35%,var(--c)),var(--c))}
+.hero svg{width:128px;height:128px;flex:none}
+.head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.badge{min-width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:1.2rem;background:color-mix(in srgb,var(--a) 20%,transparent);color:var(--a);border:1px solid var(--a)}
+.bar{height:8px;border-radius:9px;background:#ffffff14;margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;background:var(--a);border-radius:9px}
+nav{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:24px;border:1px solid #ffffff1f;box-shadow:0 10px 30px #000a}
+nav button{border-radius:18px;box-shadow:none}nav button.on{background:color-mix(in srgb,var(--a) 18%,transparent)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin:16px 0}
+.pad button{height:72px;width:72px;margin:0;border-radius:50%;background:#ffffff10;color:var(--t);font-size:1.5rem}
+.dots{letter-spacing:12px;font-size:1.8rem;color:var(--a);text-align:center}
+.lock{max-width:380px;margin:auto;text-align:center}
+@media(min-width:760px){nav{right:auto;top:16px;bottom:16px;width:104px;flex-direction:column;justify-content:center;gap:8px}nav button{flex:none;padding:10px 2px}main.in{padding-left:130px;max-width:1150px}}
+</style></head><body>
+<svg id="bg" aria-hidden="true"><defs><pattern id="p" width="120" height="120" patternUnits="userSpaceOnUse" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M10 14h22v28H10zM15 22h12M15 29h12M62 12l20 20-6 6-20-20-1-7zM28 70v14L18 102h28L36 84V70M24 70h16M82 66a14 14 0 1 0 .1 0M68 80h28M100 100l4 8 8 1-6 6 2 8-8-4"/></pattern></defs><rect width="100%" height="100%" fill="url(#p)"/></svg>
+<main id="app"></main><nav id="nav" hidden></nav>
+<script>
+const K='altrackerd',$=i=>document.getElementById(i);
+let D=null,tab=0,open=false,lang='si';
+try{D=JSON.parse(localStorage.getItem(K));lang=D.lang}catch(e){}
+const L=(s,e)=>lang=='si'?s:e;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){alert(L('සුරැකීමට නොහැකි විය','Could not save'))}};
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ald'+s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const grade=m=>m>=75?'A':m>=65?'B':m>=55?'C':m>=35?'S':'F';
+const subs=()=>D.stream=='bio'?[['Biology','ජීව විද්‍යාව'],['Chemistry','රසායන විද්‍යාව'],D.third=='alt'?['Agriculture','කෘෂි විද්‍යාව']:['Physics','භෞතික විද්‍යාව']]:[['Combined Maths','සංයුක්ත ගණිතය'],['Physics','භෞතික විද්‍යාව'],D.third=='alt'?['ICT','තොරතුරු තාක්ෂණය']:['Chemistry','රසායන විද්‍යාව']];
+const name=i=>subs()[i][lang=='si'?1:0];
+const list=i=>D.marks[i].slice().sort((a,b)=>a.d.localeCompare(b.d));
+const avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length*10)/10:0;
+const credit='<footer>Developed by Dulen Sathmira</footer>';
+const icon=d=>`<svg class="i" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+function chart(v,max,title){
+ if(!v.length)return `<div class="card"><h2>${title}</h2><small>${L('පළමු පේපරයේ ලකුණු ඇතුළත් කරන්න','Add your first paper marks')}</small></div>`;
+ const w=Math.max(280,v.length*48),x=i=>v.length<2?w/2:34+i*(w-52)/(v.length-1),y=n=>170-n/max*145,t=max*.75;
+ return `<div class="card"><h2>${title}</h2><div class="scroll"><svg width="${w}" height="190" fill="var(--m)" font-size="11">
+ ${[0,max/2,max].map(n=>`<line x1="24" x2="${w}" y1="${y(n)}" y2="${y(n)}" stroke="#ffffff18"/><text x="0" y="${y(n)+4}">${n}</text>`).join('')}
+ <line x1="24" x2="${w}" y1="${y(t)}" y2="${y(t)}" stroke="#ffc857" stroke-dasharray="5 5"/>
+ <polygon fill="var(--a)" opacity=".14" points="${x(0)},170 ${v.map((n,i)=>x(i)+','+y(n)).join(' ')} ${x(v.length-1)},170"/>
+ <polyline fill="none" stroke="var(--a)" stroke-width="3" points="${v.map((n,i)=>x(i)+','+y(n)).join(' ')}"/>
+ ${v.map((n,i)=>`<circle cx="${x(i)}" cy="${y(n)}" r="4" fill="var(--a)"/><text x="${x(i)}" y="${y(n)-9}" text-anchor="middle" fill="var(--t)">${n}</text><text x="${x(i)}" y="187" text-anchor="middle">${i+1}</text>`).join('')}</svg></div></div>`}
+const langBtn=()=>`<button class="sec" onclick="flip()">${L('English','සිංහල')}</button>`;
+function flip(){lang=lang=='si'?'en':'si';if(D){D.lang=lang;save()}render()}
+function render(){
+ document.body.className=D&&D.stream=='maths'?'maths':'';
+ $('nav').hidden=!open;const A=$('app');A.className=open?'in':'';
+ if(!D){A.innerHTML=`<h1>A/L Tracker D</h1><div class="card"><input id="n" placeholder="${L('ඔයාගේ නම','Your name')}"><input id="yr" type="number" placeholder="${L('A/L කරන අවුරුද්ද','A/L year')}">
+ <select id="st" onchange="opts()"><option value="bio">Bio</option><option value="maths">Maths</option></select><select id="th"></select>
+ <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="${L('ඉලක්කම් 4ක PIN','4-digit PIN')}">
+ <input id="rec" placeholder="${L('PIN අමතක වුණොත්: ඔයාගේ පළමු පාසල?','If you forget the PIN: your first school?')}">
+ <button onclick="setup()">${L('පටන් ගන්න','Get started')}</button>${langBtn()}</div>${credit}`;opts();return}
+ if(!open){pin='';A.innerHTML=`<div class="lock"><img src="icon-192.png" width="88" style="border-radius:26px"><h1>A/L Tracker D</h1><div>${L('ආයුබෝවන්','Welcome')}, ${esc(D.name)}</div><div class="dots" id="dots">○○○○</div><div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button onclick="key('${k}')">${k}</button>`).join('')}</div><button class="sec" onclick="forgot()">${L('PIN අමතකද?','Forgot PIN?')}</button>${credit}</div>`;return}
+ let h='';
+ if(tab==0){const all=D.marks.flat().map(m=>m.a+m.b),m=avg(all),next=[35,55,65,75].find(n=>n>m),C=2*Math.PI*52;
+  h=top(esc(D.name),'A/L '+esc(D.year))+`<div class="card hero"><svg viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" fill="none" stroke="#ffffff1c" stroke-width="12"/><circle cx="64" cy="64" r="52" fill="none" stroke="var(--a)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*m/100} ${C}" transform="rotate(-90 64 64)"/><text x="64" y="73" text-anchor="middle" fill="var(--t)" font-size="28" font-weight="800">${all.length?m:'–'}</text></svg>
+  <div><small>${L('සමස්ත සාමාන්‍යය','Overall average')}</small><div class="big">${all.length?grade(m):'–'}</div><div>${!all.length?L('පළමු පේපරය එකතු කරන්න','Add your first paper'):next?L(`${grade(next)} සාමාර්ථයට තව ${Math.ceil((next-m)*10)/10}`,`${Math.ceil((next-m)*10)/10} more to reach ${grade(next)}`):L('A මට්ටම තියාගන්න','Keep your A')}</div><small>${L('පේපර් ගණන','Papers')}: ${all.length}</small></div></div><div class="g">`+
+  [0,1,2].map(i=>{const t=list(i).map(m=>m.a+m.b),v=avg(t),p=avg(list(i).map(m=>m.a)),q=avg(list(i).map(m=>m.b)),d=t.length>1?t.at(-1)-t.at(-2):0;return `<div class="card" onclick="tab=${i+1};render()"><div class="head"><h2>${name(i)}</h2><div class="badge">${t.length?grade(v):'–'}</div></div><div class="big">${t.length?v:'–'}</div><div class="bar"><i style="width:${v}%"></i></div><small>${t.length?`${L('හොඳම','Best')}: ${Math.max(...t)} · ${d>=0?'▲':'▼'} ${Math.abs(d)} · ${L('වැඩිදියුණු කරන්න','Work on')}: Part ${p<=q?1:2}`:L('තවම ලකුණු නැත','No marks yet')}</small></div>`}).join('')+'</div>'+credit}
+ else if(tab<4){const i=tab-1,l=list(i);
+  h=top(name(i),l.length+' '+L('පේපර්','papers'))+`<div class="g"><div class="card"><input id="pn" placeholder="${L('පේපරයේ නම','Paper name')}"><input id="dt" type="date" value="${new Date().toLocaleDateString('en-CA')}">
+  <input id="p1" type="number" min="0" max="50" placeholder="Part 1 (/50)"><input id="p2" type="number" min="0" max="50" placeholder="Part 2 (/50)"><button onclick="add(${i})">${L('ලකුණු එකතු කරන්න','Add marks')}</button></div></div><div class="g">`+
+  chart(l.map(m=>m.a),50,'Part 1')+chart(l.map(m=>m.b),50,'Part 2')+chart(l.map(m=>m.a+m.b),100,L('මුළු ලකුණු','Total'))+`</div><div class="card">${l.map((m,n)=>`<div class="row"><div>${n+1}. ${esc(m.n)}<br><small>${esc(m.d)} · ${m.a} + ${m.b} = ${m.a+m.b} (${grade(m.a+m.b)})</small></div><button class="sec" aria-label="Delete" onclick="del(${i},${m.id})">✕</button></div>`).join('')||L('ලැයිස්තුව හිස්ය','Nothing here yet')}</div>`}
+ else h=`<h1>${L('සැකසුම්','Settings')}</h1><div class="card">${langBtn()}<button onclick="backup()">${L('Backup ගන්න','Save backup')}</button><label>${L('Backup එකකින් ආපසු ගන්න','Restore from backup')}<input type="file" accept=".json" onchange="restore(this.files[0])"></label><button class="sec" onclick="open=false;render()">${L('Lock කරන්න','Lock app')}</button></div>${credit}`;
+ A.innerHTML=h;
+ const I=['M4 11l8-7 8 7v9H4z','M5 4h14v16H5zM9 9h6M9 13h6','M9 3h6M10 3v7l-5 10h14l-5-10V3','M12 3l9 9-9 9-9-9z','M4 7h16M4 17h16M9 4v6M15 14v6'];
+ const T=['Home',...[0,1,2].map(name),L('සැකසුම්','Settings')];
+ $('nav').innerHTML=T.map((t,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};render();scrollTo(0,0)">${icon(I[i])}${t}</button>`).join('')}
+function opts(){const b=$('st').value=='bio';document.body.className=b?'':'maths';$('th').innerHTML=`<option value="main">${b?'Physics':'Chemistry'}</option><option value="alt">${b?'Agriculture':'ICT'}</option>`}
+async function setup(){const n=$('n').value.trim(),p=$('pin').value,r=$('rec').value.trim().toLowerCase(),year=$('yr').value,stream=$('st').value,third=$('th').value;
+ if(!n||!year||!r||!/^\d{4}$/.test(p))return alert(L('සියලු විස්තර හා ඉලක්කම් 4ක PIN එකක් දෙන්න','Fill everything, with a 4-digit PIN'));
+ D={name:n,year,stream,third,lang,pin:await hash(p),rec:await hash(r),marks:[[],[],[]]};save();open=true;render()}
+let pin='';
+async function key(k){if(k=='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;$('dots').textContent='●'.repeat(pin.length)+'○'.repeat(4-pin.length);if(pin.length==4){if(await hash(pin)==D.pin){open=true;tab=0;render()}else{pin='';$('dots').textContent=L('PIN වැරදියි','Wrong PIN')}}}
+const top=(t,s)=>`<div class="top"><img src="icon-192.png" alt=""><div><h1>${t}</h1><small>${s}</small></div></div>`;
+async function forgot(){const r=prompt(L('ඔයාගේ පළමු පාසල?','Your first school?'));if(r===null)return;if(await hash(r.trim().toLowerCase())!=D.rec)return alert(L('පිළිතුර වැරදියි','Wrong answer'));const p=prompt(L('අලුත් PIN (ඉලක්කම් 4)','New 4-digit PIN'));if(/^\d{4}$/.test(p)){D.pin=await hash(p);save();open=true;render()}}
+function add(i){const x=$('p1').value,y=$('p2').value,a=+x,b=+y;
+ if(x===''||y===''||!(a>=0&&a<=50&&b>=0&&b<=50))return alert(L('Part දෙකටම 0–50 අතර ලකුණු දෙන්න','Enter 0–50 for both parts'));
+ D.marks[i].push({id:Date.now(),n:$('pn').value||'Paper',d:$('dt').value,a,b});save();render()}
+function del(i,id){if(confirm(L('මකන්නද?','Delete this paper?'))){D.marks[i]=D.marks[i].filter(m=>m.id!=id);save();render()}}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='al-tracker-backup.json';a.click()}
+async function restore(f){try{const x=JSON.parse(await f.text());if(x.marks.length!=3||!x.pin)throw 0;
+ x.marks=x.marks.map(l=>l.map(m=>({id:+m.id,n:String(m.n),d:String(m.d),a:+m.a,b:+m.b})));D=x;lang=D.lang;save();open=false;render()}catch(e){alert(L('වැරදි backup ෆයිල් එකකි','Invalid backup file'))}}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+render();
+</script></body></html>
